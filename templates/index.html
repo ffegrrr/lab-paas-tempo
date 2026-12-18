@@ -28,6 +28,20 @@
       </svg>
     </article>
   </section>
+  <h2>Длительности нот <span>мс</span></h2>
+  <table>
+    <thead><tr><th>Нота</th><th>Обычная</th><th>С точкой</th><th>Триоль</th></tr></thead>
+    <tbody>
+      {% for note, regular, dotted, triplet in rows %}
+      <tr>
+        <th scope="row">{{ note }}</th>
+        {% for time in (regular, dotted, triplet) %}
+        <td>{{ '%g'|format(time|round(2)) }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
   <footer>60 000 мс / {{ bpm }} BPM = {{ '%g'|format(quarter|round(2)) }} мс за долю</footer>
 </main>
 </body>

@@ -18,3 +18,9 @@ class TestTempo(unittest.TestCase):
 
     def test_health(self):
         self.assertEqual(self.client.get("/health").json, {"status": "ok", "version": VERSION})
+
+    def test_eighth(self):
+        html = self.client.get("/?bpm=120").get_data(as_text=True)
+        eighth = html.split(">1/8</th>")[1].split("</tr>")[0]
+        for duration in ["250", "375", "166.67"]:
+            self.assertIn(f"<td>{duration}</td>", eighth)
